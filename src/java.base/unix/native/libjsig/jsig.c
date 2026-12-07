@@ -249,7 +249,7 @@ static int call_os_sigaction(int sig, const struct sigaction  *act,
                              struct sigaction *oact) {
   if (os_sigaction == NULL) {
 #if defined(__NetBSD__)
-    os_sigaction = (sigaction_t)dlsym(RTLD_NEXT, "__sigaction14");
+    os_sigaction = (sigaction_t)dlsym(RTLD_NEXT, "__sigaction_siginfo");
 #else
     os_sigaction = (sigaction_t)dlsym(RTLD_NEXT, "sigaction");
 #endif

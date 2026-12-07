@@ -3500,7 +3500,7 @@ void os::Bsd::check_signal_handler(int sig) {
   if (os_sigaction == NULL) {
     // only trust the default sigaction, in case it has been interposed
 #if defined(__NetBSD__)
-    os_sigaction = (os_sigaction_t)dlsym(RTLD_DEFAULT, "__sigaction14");
+    os_sigaction = (os_sigaction_t)dlsym(RTLD_DEFAULT, "__sigaction_siginfo");
 #else
     os_sigaction = (os_sigaction_t)dlsym(RTLD_DEFAULT, "sigaction");
 #endif
