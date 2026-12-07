@@ -141,11 +141,16 @@ public class Platform {
     }
 
     public static boolean isBSD() {
-        return osName.toLowerCase().endsWith("bsd");
+        // DragonFly is a BSD whose sysname does not say so.
+        return osName.toLowerCase().endsWith("bsd") || isDragonFly();
     }
 
     public static boolean isOpenBSD() {
         return osName.toLowerCase().equals("openbsd");
+    }
+
+    public static boolean isDragonFly() {
+        return osName.toLowerCase().equals("dragonfly");
     }
 
     public static boolean isNetBSD() {
@@ -259,8 +264,8 @@ public class Platform {
         }
         if (isAix()) {
             return false; // SA not implemented.
-        } else if (isOpenBSD() || isNetBSD()) {
-            // jdk-options.m4 leaves INCLUDE_SA false on both, so jhsdb is
+        } else if (isOpenBSD() || isNetBSD() || isDragonFly()) {
+            // jdk-options.m4 leaves INCLUDE_SA false on these, so jhsdb is
             // not in the image.
             return false; // SA not implemented.
         } else if (isLinux()) {

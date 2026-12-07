@@ -52,7 +52,7 @@ public class TestMutuallyExclusivePlatformPredicates {
         MODE("isInt", "isMixed", "isComp"),
         IGNORED("isEmulatedClient", "isDebugBuild", "isFastDebugBuild", "isSlowDebugBuild",
                 "hasSA", "isRoot", "isTieredSupported", "areCustomLoadersSupportedForCDS",
-                "isHardenedOSX", "hasOSXPlistEntries", "isOracleLinux7", "isOpenBSD", "isNetBSD");
+                "isHardenedOSX", "hasOSXPlistEntries", "isOracleLinux7", "isOpenBSD", "isNetBSD", "isDragonFly");
 
         public final List<String> methodNames;
 
