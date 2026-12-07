@@ -323,11 +323,11 @@ JNIEXPORT jint JNICALL
 Java_sun_nio_ch_FileDispatcherImpl_setDirect0(JNIEnv *env, jclass clazz,
                                            jobject fdo)
 {
+#if defined(O_DIRECT) || defined(F_NOCACHE) || defined(DIRECTIO_ON)
     jint fd = fdval(env, fdo);
     jint result;
     struct statvfs64 file_stat;
 
-#if defined(O_DIRECT) || defined(F_NOCACHE) || defined(DIRECTIO_ON)
 #ifdef O_DIRECT
     jint orig_flag;
     orig_flag = fcntl(fd, F_GETFL);
@@ -360,9 +360,9 @@ Java_sun_nio_ch_FileDispatcherImpl_setDirect0(JNIEnv *env, jclass clazz,
     } else {
         result = (int)file_stat.f_frsize;
     }
+    return result;
 #else
     JNU_ThrowIOException(env, "DirectIO unsupported");
-    result = -1;
+    return -1;
 #endif
-    return result;
 }
