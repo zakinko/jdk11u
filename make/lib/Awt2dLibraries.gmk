@@ -348,7 +348,7 @@ ifeq ($(call isTargetOs, windows macosx), false)
             implicit-fallthrough, \
         DISABLED_WARNINGS_clang := parentheses format undef \
             logical-op-parentheses format-nonliteral int-conversion \
-            extern-initializer, \
+            extern-initializer pointer-to-int-cast, \
         DISABLED_WARNINGS_solstudio := E_DECLARATION_IN_CODE \
             E_ASSIGNMENT_TYPE_MISMATCH E_NON_CONST_INIT, \
         LDFLAGS := $(LDFLAGS_JDKLIB) \
