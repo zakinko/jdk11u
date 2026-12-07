@@ -1612,6 +1612,20 @@ static const char* errno_to_string (int e, bool short_text) {
     DEFINE_ENTRY(ETIME, "Stream ioctl() timeout")
     #endif
 
+    // The STREAMS errnos.  XSI made them optional and DragonFly has none.
+    #ifdef ENODATA
+    DEFINE_ENTRY(ENODATA, "No message is available on the STREAM head read queue")
+    #endif
+    #ifdef ENOSR
+    DEFINE_ENTRY(ENOSR, "No STREAM resources")
+    #endif
+    #ifdef ENOSTR
+    DEFINE_ENTRY(ENOSTR, "Not a STREAM")
+    #endif
+    #ifdef ETIME
+    DEFINE_ENTRY(ETIME, "Stream ioctl() timeout")
+    #endif
+
     // End marker.
     { -1, "Unknown errno", "Unknown error" }
 
