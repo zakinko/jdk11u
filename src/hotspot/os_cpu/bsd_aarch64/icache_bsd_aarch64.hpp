@@ -35,18 +35,10 @@ class ICache : public AbstractICache {
  public:
   static void initialize();
   static void invalidate_word(address addr) {
-#ifdef __APPLE__
     __builtin___clear_cache((char *)addr, (char *)(addr + 4));
-#else
-    __clear_cache((char *)addr, (char *)(addr + 4));
-#endif
   }
   static void invalidate_range(address start, int nbytes) {
-#ifdef __APPLE__
     __builtin___clear_cache((char *)start, (char *)(start + nbytes));
-#else
-    __clear_cache((char *)start, (char *)(start + nbytes));
-#endif
   }
 };
 
