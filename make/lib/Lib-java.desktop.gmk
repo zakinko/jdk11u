@@ -40,7 +40,8 @@ include Awt2dLibraries.gmk
 # Create the libjsound library
 
 ifeq ($(call isTargetOs, aix), false)
-ifneq ($(OPENJDK_TARGET_OS_ENV), bsd.openbsd)
+# OpenBSD and DragonFly have no ALSA, which the BSD backend is written to.
+ifeq ($(filter bsd.openbsd bsd.dragonfly, $(OPENJDK_TARGET_OS_ENV)), )
 
   LIBJSOUND_CFLAGS := \
       $(ALSA_CFLAGS) \
