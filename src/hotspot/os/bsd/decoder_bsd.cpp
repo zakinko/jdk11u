@@ -48,7 +48,7 @@ bool ElfDecoder::demangle(const char* symbol, char *buf, int buflen) {
   // a meaningless string if the symbol is not mangled. So we only pass
   // mangled names on to __cxa_demangle.
   size_t symlen = strlen(symbol);
-  if (symlen < 2 || (symbol[0] != '_' && symbol[1] != 'Z')) {
+  if (symlen < 2 || symbol[0] != '_' || symbol[1] != 'Z') {
     return false;
   }
 
