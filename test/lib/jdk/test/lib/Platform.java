@@ -148,6 +148,10 @@ public class Platform {
         return osName.toLowerCase().equals("openbsd");
     }
 
+    public static boolean isNetBSD() {
+        return osName.toLowerCase().equals("netbsd");
+    }
+
     private static boolean isOs(String osname) {
         return osName.toLowerCase().startsWith(osname.toLowerCase());
     }
@@ -255,7 +259,9 @@ public class Platform {
         }
         if (isAix()) {
             return false; // SA not implemented.
-        } else if (isOpenBSD()) {
+        } else if (isOpenBSD() || isNetBSD()) {
+            // jdk-options.m4 leaves INCLUDE_SA false on both, so jhsdb is
+            // not in the image.
             return false; // SA not implemented.
         } else if (isLinux()) {
             if (isS390x() || isARM()) {
