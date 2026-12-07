@@ -64,6 +64,12 @@ AC_DEFUN([FLAGS_SETUP_SHARED_LIBS],
       SET_EXECUTABLE_ORIGIN='-Wl,-rpath,\$$ORIGIN[$]1'
       if test "x$OPENJDK_TARGET_OS" = xlinux; then
         SET_EXECUTABLE_ORIGIN="$SET_EXECUTABLE_ORIGIN -Wl,--disable-new-dtags"
+      elif test "x$OPENJDK_TARGET_OS" = xbsd; then
+        # --disable-new-dtags asks for DT_RPATH rather than DT_RUNPATH, for
+        # the reason linux gives above and for one more: NetBSD 10's ld.elf_so
+        # does not act on DT_RUNPATH, so a launcher carrying only that tag
+        # cannot find libjli.so at all and the JDK runs on NetBSD 11 alone.
+        SET_EXECUTABLE_ORIGIN="$SET_EXECUTABLE_ORIGIN -Wl,--disable-new-dtags"
       fi
       SET_SHARED_LIBRARY_NAME='-Wl,-soname=[$]1'
       SET_SHARED_LIBRARY_MAPFILE='-Wl,-version-script=[$]1'
