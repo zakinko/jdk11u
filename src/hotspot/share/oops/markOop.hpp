@@ -101,7 +101,7 @@ class BasicLock;
 class ObjectMonitor;
 class JavaThread;
 
-class markOopDesc: public oopDesc {
+class markOopDesc {
  private:
   // Conversion
 #if defined(__clang_major__) && (__clang_major__ >= 13)
